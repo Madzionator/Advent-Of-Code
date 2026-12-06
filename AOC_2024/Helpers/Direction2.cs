@@ -21,7 +21,7 @@ public readonly record struct Direction2
     public Direction2(int dy, int dx)
     {
         var sdy = Math.Sign(dy);
-        var sdx = Math.Sign(dy);
+        var sdx = Math.Sign(dx);
 
         _directionIndex = (sdy, sdx) switch
         {
