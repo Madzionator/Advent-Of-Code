@@ -47,6 +47,28 @@
             return counter;
         }
 
+        public static (int, int) MinBy<T, TKey>(this T[,] matrix, Func<T, bool> pred, Func<int, int, TKey> key) where TKey : IComparable<TKey>
+        {
+            var best = (-1, -1);
+            var bestKey = default(TKey);
+
+            for (var y = 0; y < matrix.GetLength(0); y++)
+            for (var x = 0; x < matrix.GetLength(1); x++)
+            {
+                if (!pred(matrix[y, x]))
+                    continue;
+
+                var k = key(y, x);
+                if (best == (-1, -1) || k.CompareTo(bestKey) < 0)
+                {
+                    best = (y, x);
+                    bestKey = k;
+                }
+            }
+
+            return best;
+        }
+
         public static void OnEachInMatrix<T>(this T[,] matrix, Func<T, T> operation)
         {
             for(var y = 0; y < matrix.GetLength(0); y++)
@@ -54,7 +76,7 @@
                 matrix[y, x] = operation(matrix[y, x]);
         }
 
-        public static T[,] CopyMatrix<T>(this T[,] matrix) => matrix.Clone() as T[,];
+        public static T[,] CopyMatrix<T>(this T[,] matrix) => (T[,])matrix.Clone();
 
         public static T[] GetRow<T>(this T[,] matrix, int rowY)
         {
