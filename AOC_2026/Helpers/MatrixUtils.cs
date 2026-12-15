@@ -69,6 +69,18 @@
             return best;
         }
 
+        public static HashSet<(int Y, int X)> Where<T>(this T[,] matrix, Func<T, bool> pred)
+        {
+            var positions = new HashSet<(int, int)>();
+
+            for (var y = 0; y < matrix.GetLength(0); y++)
+            for (var x = 0; x < matrix.GetLength(1); x++)
+                if (pred(matrix[y, x]))
+                    positions.Add((y, x));
+
+            return positions;
+        }
+
         public static void OnEachInMatrix<T>(this T[,] matrix, Func<T, T> operation)
         {
             for(var y = 0; y < matrix.GetLength(0); y++)
